@@ -13,25 +13,34 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       home: Scaffold(
-        backgroundColor: Colors.teal,
+        appBar: AppBar(
+          title: Text('portfolio',style: TextStyle(
+            color: Colors.grey.shade800,
+            fontFamily: 'Source Sans Pro',
+            fontSize: 25.0,
+            fontWeight: FontWeight.bold,
+          ),),
+        ),
+        backgroundColor: Colors.grey,
         body: SafeArea(
           child: SingleChildScrollView(
             child: Column(
               children: <Widget>[
                 Container(
-                  padding: EdgeInsets.only(top: 20.0),
-                  color: Colors.teal,
+                  padding: EdgeInsets.only(top: 25.0),
+                  color: Colors.grey,
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: <Widget>[
                       CircleAvatar(
-                        radius: 50.0,
+                        radius: 100.0,
                         backgroundImage: AssetImage('images/profile.jpg'),
                       ),
+                      SizedBox(height: 20.0),
                       Text(
                         'Abdulqader Al-saggaf',
                         style: TextStyle(
-                          fontFamily: 'Pacifico',
+                          fontFamily: 'Source Sans Pro',
                           fontSize: 40.0,
                           color: Colors.white,
                           fontWeight: FontWeight.bold,
@@ -41,7 +50,7 @@ class MyApp extends StatelessWidget {
                         'SOFTWARE ENGINEER',
                         style: TextStyle(
                           fontFamily: 'Source Sans Pro',
-                          color: Colors.teal.shade100,
+                          color: Colors.grey.shade800,
                           fontSize: 20.0,
                           letterSpacing: 2.5,
                           fontWeight: FontWeight.bold,
@@ -51,7 +60,8 @@ class MyApp extends StatelessWidget {
                         height: 20.0,
                         width: 150.0,
                         child: Divider(
-                          color: Colors.teal.shade100,
+                          thickness: 1.50,
+                          color: Colors.grey.shade800,
                         ),
                       ),
                     ],
@@ -62,12 +72,12 @@ class MyApp extends StatelessWidget {
                   child: ListTile(
                     leading: Icon(
                       Icons.phone,
-                      color: Colors.teal,
+                      color: Colors.grey.shade800,
                     ),
                     title: Text(
                       '+967 775 306 411',
                       style: TextStyle(
-                        color: Colors.teal.shade900,
+                        color: Colors.grey.shade800,
                         fontFamily: 'Source Sans Pro',
                         fontSize: 20.0,
                       ),
@@ -79,13 +89,13 @@ class MyApp extends StatelessWidget {
                   child: ListTile(
                     leading: Icon(
                       Icons.email,
-                      color: Colors.teal,
+                      color: Colors.grey.shade800,
                     ),
                     title: Text(
                       'abdulgaderalssagaff@gmail.com',
                       style: TextStyle(
                         fontSize: 18.0,
-                        color: Colors.teal.shade900,
+                        color: Colors.grey.shade800,
                         fontFamily: 'Source Sans Pro',
                       ),
                     ),
@@ -101,7 +111,7 @@ class MyApp extends StatelessWidget {
                           'Skills',
                           style: TextStyle(
                             fontSize: 22.0,
-                            color: Colors.teal.shade900,
+                            color: Colors.grey.shade900,
                             fontFamily: 'Source Sans Pro',
                             fontWeight: FontWeight.bold,
                           ),
@@ -111,13 +121,13 @@ class MyApp extends StatelessWidget {
                         ListTile(
                           leading: Icon(
                             Icons.code,
-                            color: Colors.teal,
+                            color: Colors.grey.shade800,
                           ),
                           title: Text(
                             'Dart & Flutter',
                             style: TextStyle(
                               fontSize: 20.0,
-                              color: Colors.teal.shade900,
+                              color: Colors.grey.shade800,
                               fontFamily: 'Source Sans Pro',
                             ),
                           ),
@@ -125,13 +135,13 @@ class MyApp extends StatelessWidget {
                         ListTile(
                           leading: Icon(
                             Icons.build,
-                            color: Colors.teal,
+                            color: Colors.grey.shade800,
                           ),
                           title: Text(
                             'Problem Solving',
                             style: TextStyle(
                               fontSize: 20.0,
-                              color: Colors.teal.shade900,
+                              color: Colors.grey.shade800,
                               fontFamily: 'Source Sans Pro',
                             ),
                           ),
@@ -139,13 +149,13 @@ class MyApp extends StatelessWidget {
                         ListTile(
                           leading: Icon(
                             Icons.design_services,
-                            color: Colors.teal,
+                            color: Colors.grey.shade800,
                           ),
                           title: Text(
                             'UI/UX Design',
                             style: TextStyle(
                               fontSize: 20.0,
-                              color: Colors.teal.shade900,
+                              color: Colors.grey.shade800,
                               fontFamily: 'Source Sans Pro',
                             ),
                           ),
@@ -153,13 +163,13 @@ class MyApp extends StatelessWidget {
                         ListTile(
                           leading: Icon(
                             Icons.storage,
-                            color: Colors.teal,
+                            color: Colors.grey.shade800,
                           ),
                           title: Text(
                             'Firebase',
                             style: TextStyle(
                               fontSize: 20.0,
-                              color: Colors.teal.shade900,
+                              color: Colors.grey.shade800,
                               fontFamily: 'Source Sans Pro',
                             ),
                           ),
@@ -167,13 +177,13 @@ class MyApp extends StatelessWidget {
                         ListTile(
                           leading: Icon(
                             Icons.bug_report,
-                            color: Colors.teal,
+                            color: Colors.grey.shade800,
                           ),
                           title: Text(
                             'Testing and Debugging',
                             style: TextStyle(
                               fontSize: 20.0,
-                              color: Colors.teal.shade900,
+                              color: Colors.grey.shade800,
                               fontFamily: 'Source Sans Pro',
                             ),
                           ),
