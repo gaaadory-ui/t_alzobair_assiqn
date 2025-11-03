@@ -47,7 +47,7 @@ class _PageOneState extends State<PageOne> {
             TextField(
               controller: _ageController,
               readOnly: true,
-              decoration: InputDecoration(
+              decoration: const InputDecoration(
                 labelText: "The name",
               ),
             ),
@@ -79,26 +79,72 @@ class _PageOneState extends State<PageOne> {
   }
 }
 
-class PageTwo extends StatelessWidget {
+class PageTwo extends StatefulWidget {
   final String name;
 
   const PageTwo({super.key, required this.name});
 
+  @override
+  State<PageTwo> createState() => _PageTwoState();
+}
+
+class _PageTwoState extends State<PageTwo> {
+  final List<ListItem> lists = [
+    ListItem(title: 'home', subtitle: 'goes to the home page', iconData: Icons.home),
+    ListItem(title: 'settings', subtitle: 'goes to the settings page', iconData: Icons.settings)
+  ];
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         title: const Text("Page Two"),
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: TextField(
-          readOnly: true,
-          decoration: InputDecoration(
-            hintText: name,
-          ),
-        ),
+      body: ListView.builder(
+        itemCount: lists.length,
+        itemBuilder: (context, index){
+          return ListTile(
+            title: Text(lists[index].title),
+            subtitle: Text(lists[index].subtitle),
+            leading: Icon(lists[index].iconData),
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => ThirdPage(listItem: lists[index]),
+                ),
+              );
+            },
+          );
+        },
       ),
     );
   }
+}
+
+class ThirdPage extends StatelessWidget {
+  final ListItem listItem;
+  const ThirdPage({super.key,required this.listItem});
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(listItem.title),
+      ),
+      body: Center(
+        child: Text(listItem.subtitle),
+      ),
+    );
+  }
+}
+
+class ListItem{
+  final String title;
+  final String subtitle;
+  final IconData iconData;
+  ListItem({
+    required this.title,
+    required this.subtitle,
+    required this.iconData,
+  });
+
 }
